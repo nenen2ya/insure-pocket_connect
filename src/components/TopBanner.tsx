@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import logo from "../assets/img/logo.png";
 
 const TopBanner: React.FC = () => {
+  const user_id = localStorage.getItem("user_id");
   const bannerStyle: React.CSSProperties = {
     width: "100%",
     height: "100px",
@@ -61,7 +62,7 @@ const TopBanner: React.FC = () => {
           인재채용
         </Link>
       </nav>
-        <Link to="/mypage" style={{
+        <Link to={user_id ? `/mypage/${user_id}` : "/login"} style={{
           backgroundColor:"#2563EB",
           color:"white",
           paddingRight:20,
